@@ -66,13 +66,12 @@ OnionHEN 面向已越狱的 PS5，提供一套能日常使用、也方便维护�
 - **插件运行时** — 发现、校验、启动、停止和删除带 descriptor 的插件 ELF
 - **PS5 FTP 服务器** — 由可选的外部 `onionHEN-ftpsrv-plugin` 提供
 - **ShadowMount+** — 由可选的外部 `onionHEN-shadowmountplus-plugin` 提供
-- **远程游玩配对** — 在网络菜单中启用 PS5 原生远程游玩服务、生成配对 PIN 并注册客户端
 - **用户 Payload 管理** — 启动和停止用户添加的普通 `.elf` payload，可选自动启动
 - **游戏监控条** — 游戏中显示 FPS、CPU、GPU、内存、温度和网络信息
 - **金手指** — 位于 `/data/OnionHEN/cheats/` 的本地 JSON、SHN、MC4 与 ShnExt 文件，游戏运行中即可开关
 - **游戏补丁 (XML)** — 独立于金手指菜单与生命周期，面向 `/data/OnionHEN/patches/xml/` 的 `PS-Game-Patch` XML 文件，在 `/data/OnionHEN/patches/state/` 持久化开关状态并在启动游戏时自动生效
 - **强制 120Hz 输出** — 可选全局开关（默认关闭），在 `SceShellCore` 解锁 `kHFR`/`kVRR` 应用属性并在游戏启动时强制启用 `120Hz` VideoOut 输出（该技术方案并非 OnionHEN 原创，源自 [illusionyy / ps-patch-system](https://github.com/illusionyy/ps-patch-system)）
-- **主机工具** — 账号激活、外接硬盘、Title ID、风扇、快捷键和游戏选项
+- **主机工具** — 外接硬盘、Title ID、风扇、快捷键和游戏选项
 - **DPI v2** — 由可选的外部 `onionHEN-dpiv2-plugin` 提供
 - **应用越狱** — 白名单自制软件可通过守护进程沙盒 FIFO 申请提权
 - **可恢复运行时** — 关键守护进程和工具守护进程分开；主进程可以拉起工具进程
@@ -130,16 +129,6 @@ DPI v2 由可选的外部
 并启动；插件动态设置页提供启用、API 端口、WebUI 端口和重启控制。浏览器仍是
 安装操作界面，保留分块上传、队列管理、暂存文件复用和 SSE 实时进度。默认 WebUI
 地址是 `http://<console>:12800`。
-
-### 远程游玩
-
-远程游玩配对位于 **工具箱 → 网络 → 远程游玩**。
-当前账号必须已经激活；未激活时，OnionHEN 会阻止进入远程游玩页面，并提示前往
-**工具箱 → 账号 → 账号激活**。账号激活后，OnionHEN 会启用远程游玩注册表设置并显示
-配对 PIN。保持页面打开，在官方远程游玩客户端中输入该 PIN；OnionHEN 会调用 PS5
-原生远程游玩服务确认已注册的设备。
-
-此功能只负责配对和设备注册。视频串流与客户端传输仍由 Sony 的原生远程游玩服务处理。
 
 ### Payload
 
@@ -275,7 +264,7 @@ OnionHEN 在下面两处读写同一份配置：
 | 配置项 | 默认值 | 可用值 |
 | --- | --- | --- |
 | `meta.schema_version` | `1` | `1` |
-| `toolbox.language` | `system` | `system`, `zh-Hans`, `zh-Hant`, `en`, `ja`, `ko`, `fr`, `de`, `it`, `es`, `pt-BR`, `pt-PT`, `pl`, `ru`, `ar`, `th`, `nl`, `fi`, `sv`, `da`, `no`, `tr`, `cs`, `hu`, `el`, `ro`, `vi`, `id`, `uk` |
+| `toolbox.language` | `system` | `system`, `zh-Hans`, `en` |
 | `pkg.search_paths` | `/data/OnionHEN/pkgs` | 逗号分隔的 `/data` 或 `/mnt` 绝对路径（最多 8 个） |
 | `pkg.quick_paths` | `/data/OnionHEN/pkgs,/data/pkg,/data,/data/downloads` | 逗号分隔的常用快捷目录（最多 8 个；留空禁用） |
 | `startup.open_after_load` | `none` | `none`, `home_menu` |

@@ -486,12 +486,6 @@ extern int(*ioctl)(int, int, void*);
 extern int (*sceRegMgrGetInt)(long, int*);
 extern int (*__sys_regmgr_call)(long, long, int*, int*, long);
 
-/* ====================================== Dynamic Remote Play Symbols ===================================*/
-extern int (*sceRemoteplayInitialize)(void*, size_t);
-extern int (*sceRemoteplayGeneratePinCode)(uint32_t*);
-extern int (*sceRemoteplayConfirmDeviceRegist)(int*, int*);
-extern int (*sceRemoteplayNotifyPinCodeError)(int);
-
 
 /* ====================================== Dynamic Mono Symbols ===================================*/
 extern MonoArray* (*mono_array_new)(MonoDomain* domain, MonoClass* eclass, uint32_t size);

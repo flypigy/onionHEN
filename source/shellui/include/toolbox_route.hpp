@@ -27,9 +27,7 @@ enum class Page : unsigned char {
   Patches,            /**< standalone XML Game Patches (running game or installed list) */
   PatchGame,          /**< per-game XML Game Patches page (patch_<TID>.xml) */
   AutoPayloads,
-  Account,
   CheatProgress,
-  RemotePlay,
   DynamicPlugin,     /**< SDK-provided UI contribution page */
   PluginProgress,    /**< external plugin start/stop progress transition page */
   FileBrowser,        /**< reusable lightweight file browser (All/PKG/Payload/Patch) */
@@ -67,9 +65,7 @@ struct RouteFlags {
   bool is_patches = false;
   bool is_patch_game = false;
   bool is_auto_payload = false;
-  bool is_account = false;
   bool is_cheat_progress = false;
-  bool is_remote_play = false;
   bool is_plugin_progress = false;
 };
 
@@ -86,10 +82,9 @@ RouteResult resolve_resource(const RouteInput &in);
 
 /** Child routes whose page-stack pop should restore the owning parent route. */
 constexpr bool restores_parent_on_pop(Page page) {
-  return page == Page::CheatProgress || page == Page::RemotePlay ||
-         page == Page::FileBrowser || page == Page::PatchGame ||
-         page == Page::PayloadConfig || page == Page::OverlayMetricConfig ||
-         page == Page::PluginConfig ||
+  return page == Page::CheatProgress || page == Page::FileBrowser ||
+         page == Page::PatchGame || page == Page::PayloadConfig ||
+         page == Page::OverlayMetricConfig || page == Page::PluginConfig ||
          page == Page::SprxConfig ||
          page == Page::DynamicPlugin ||
          page == Page::PluginProgress;
@@ -102,14 +97,10 @@ inline constexpr std::string_view kPluginsXml =
     "Sce.Vsh.ShellUI.Legacy.src.Sce.Vsh.ShellUI.Settings.Plugins.plugins.xml";
 inline constexpr std::string_view kSprxXml =
     "Sce.Vsh.ShellUI.Legacy.src.Sce.Vsh.ShellUI.Settings.Plugins.sprx.xml";
-inline constexpr std::string_view kAccountXml =
-    "Sce.Vsh.ShellUI.Legacy.src.Sce.Vsh.ShellUI.Settings.Plugins.account.xml";
 inline constexpr std::string_view kCheatProgressXml =
     "Sce.Vsh.ShellUI.Legacy.src.Sce.Vsh.ShellUI.Settings.Plugins.cheat_progress.xml";
 inline constexpr std::string_view kPluginProgressXml =
     "Sce.Vsh.ShellUI.Legacy.src.Sce.Vsh.ShellUI.Settings.Plugins.plugin_progress.xml";
-inline constexpr std::string_view kRemotePlayXml =
-    "Sce.Vsh.ShellUI.Legacy.src.Sce.Vsh.ShellUI.Settings.Plugins.remote_play.xml";
 inline constexpr std::string_view kSuperuserXml =
     "Sce.Vsh.ShellUI.Legacy.src.Sce.Vsh.ShellUI.Settings.Plugins.superuser.xml";
 inline constexpr std::string_view kOgDebugXml =

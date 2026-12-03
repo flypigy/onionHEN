@@ -102,10 +102,6 @@ void* (*mono_object_unbox)(MonoObject* obj) = nullptr;
 int(*ioctl)(int, int, void*) = nullptr;
 int (*sceRegMgrGetInt)(long, int*) = nullptr;
 int (*__sys_regmgr_call)(long, long, int*, int*, long) = nullptr;
-int (*sceRemoteplayInitialize)(void*, size_t) = nullptr;
-int (*sceRemoteplayGeneratePinCode)(uint32_t*) = nullptr;
-int (*sceRemoteplayConfirmDeviceRegist)(int*, int*) = nullptr;
-int (*sceRemoteplayNotifyPinCodeError)(int) = nullptr;
 
 int (*sceShellUIUtilInitialize)(void) = nullptr;
 int (*sceShellUIUtilLaunchByUri)(const char* uri, SceShellUIUtilLaunchByUriParam* Param) = nullptr;

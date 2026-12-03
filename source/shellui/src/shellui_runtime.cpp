@@ -10,7 +10,6 @@
 #include "plugin_progress.hpp"
 #include "plugin_ui_bridge_client.hpp"
 #include "progress_dialog.hpp"
-#include "remote_play.hpp"
 #include "settings_page_refresh.hpp"
 #include "shellui_state.hpp"
 
@@ -119,7 +118,6 @@ void ShelluiRuntime::teardown() {
 
   /* 2. Stop and join background worker threads before releasing state. */
   plugin_ui_bridge::stop();
-  remote_play_teardown();
 
   /* 3. Revert installed detours in reverse order (trampolines stay valid). */
   const std::size_t reverted = revert_all_detours();

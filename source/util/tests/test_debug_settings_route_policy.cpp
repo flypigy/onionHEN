@@ -599,42 +599,6 @@ static int test_welcome_toast_localizes_text(void) {
       std::string(ONIONHEN_VERSION) + " made by Kylin/0xp0co";
   TEST_ASSERT_STREQ(expected_en.c_str(), en.message.c_str());
   TEST_ASSERT_TRUE(en.message.find("麒麟") == std::string::npos);
-
-  onion_notify_set_language(ONION_NOTIFY_LANG_FR);
-  const WelcomeFields fr = parse_welcome(
-      onion::daemon::make_welcome_toast_json(
-          "pssettings:play?function=debug_settings"));
-  TEST_ASSERT_TRUE(fr.valid);
-  TEST_ASSERT_STREQ("Bienvenue dans OnionHEN", fr.sub_message.c_str());
-  const std::string expected_fr =
-      std::string(ONIONHEN_VERSION) + " · par Kylin/0xp0co";
-  TEST_ASSERT_STREQ(expected_fr.c_str(), fr.message.c_str());
-  TEST_ASSERT_TRUE(fr.message.find("麒麟") == std::string::npos);
-
-  onion_notify_set_language(ONION_NOTIFY_LANG_KO);
-  const WelcomeFields ko = parse_welcome(
-      onion::daemon::make_welcome_toast_json(
-          "pssettings:play?function=debug_settings"));
-  TEST_ASSERT_TRUE(ko.valid);
-  TEST_ASSERT_STREQ("OnionHEN에 오신 것을 환영합니다", ko.sub_message.c_str());
-  const std::string expected_ko =
-      std::string(ONIONHEN_VERSION) + " · 제작: Kylin/0xp0co";
-  TEST_ASSERT_STREQ(expected_ko.c_str(), ko.message.c_str());
-  TEST_ASSERT_TRUE(ko.message.find("기린") == std::string::npos);
-  TEST_ASSERT_TRUE(ko.message.find("麒麟") == std::string::npos);
-
-  onion_notify_set_language(ONION_NOTIFY_LANG_JA);
-  const WelcomeFields ja = parse_welcome(
-      onion::daemon::make_welcome_toast_json(
-          "pssettings:play?function=debug_settings"));
-  TEST_ASSERT_TRUE(ja.valid);
-  TEST_ASSERT_STREQ("OnionHEN へようこそ", ja.sub_message.c_str());
-  const std::string expected_ja =
-      std::string(ONIONHEN_VERSION) + " · 制作：Kylin/0xp0co";
-  TEST_ASSERT_STREQ(expected_ja.c_str(), ja.message.c_str());
-  TEST_ASSERT_TRUE(ja.message.find("麒麟") == std::string::npos);
-
-  onion_notify_set_language(ONION_NOTIFY_LANG_EN);
   return 0;
 }
 

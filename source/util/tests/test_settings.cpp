@@ -664,32 +664,7 @@ static int test_log_max_bytes_absent_keeps_default(void) {
   return 0;
 }
 
-static int test_language_ar_roundtrip(void) {
-  const std::string path = temp_ini_path();
-  TEST_ASSERT_TRUE(!path.empty());
-
-  onion::Settings in{};
-  in.ui_lang = onion::kUiLanguageAr;
-  TEST_ASSERT_TRUE(onion::settings_serialize(in).find("language=ar") !=
-                   std::string::npos);
-  TEST_ASSERT_TRUE(onion::settings_save_file(path.c_str(), in));
-
-  onion::Settings out{};
-  TEST_ASSERT_TRUE(onion::settings_load_file(path.c_str(), &out));
-  TEST_ASSERT_EQ_INT(onion::kUiLanguageAr, out.ui_lang);
-
-  FILE *f = fopen(path.c_str(), "w");
-  TEST_ASSERT_TRUE(f != nullptr);
-  fputs("[meta]\nschema_version=1\n\n[toolbox]\nlanguage=ar-SA\n", f);
-  fclose(f);
-  TEST_ASSERT_TRUE(onion::settings_load_file(path.c_str(), &out));
-  TEST_ASSERT_EQ_INT(onion::kUiLanguageAr, out.ui_lang);
-
-  unlink(path.c_str());
-  return 0;
-}
-
-static int test_language_new_locales_roundtrip(void) {
+static int test_language_aliases_and_removed_locales(void) {
   const std::string path = temp_ini_path();
   TEST_ASSERT_TRUE(!path.empty());
 
@@ -698,31 +673,8 @@ static int test_language_new_locales_roundtrip(void) {
     const char *canonical;
     const char *alias;
   } const cases[] = {
-      {onion::kUiLanguageZhHant, "zh-Hant", "zh-TW"},
-      {onion::kUiLanguageJa, "ja", "ja-JP"},
-      {onion::kUiLanguageFr, "fr", "fr-FR"},
-      {onion::kUiLanguageDe, "de", "deutsch"},
-      {onion::kUiLanguageKo, "ko", "ko-KR"},
-      {onion::kUiLanguageEs, "es", "es-MX"},
-      {onion::kUiLanguagePtBr, "pt-BR", "portuguese"},
-      {onion::kUiLanguageIt, "it", "italiano"},
-      {onion::kUiLanguageRu, "ru", "ru-RU"},
-      {onion::kUiLanguagePl, "pl", "polski"},
-      {onion::kUiLanguageTh, "th", "thai"},
-      {onion::kUiLanguageNl, "nl", "nederlands"},
-      {onion::kUiLanguageFi, "fi", "finnish"},
-      {onion::kUiLanguageSv, "sv", "swedish"},
-      {onion::kUiLanguageDa, "da", "danish"},
-      {onion::kUiLanguageNo, "no", "norsk"},
-      {onion::kUiLanguageTr, "tr", "turkish"},
-      {onion::kUiLanguageCs, "cs", "czech"},
-      {onion::kUiLanguageHu, "hu", "magyar"},
-      {onion::kUiLanguageEl, "el", "greek"},
-      {onion::kUiLanguageRo, "ro", "romanian"},
-      {onion::kUiLanguageVi, "vi", "vietnamese"},
-      {onion::kUiLanguageId, "id", "indonesia"},
-      {onion::kUiLanguageUk, "uk", "ukrainian"},
-      {onion::kUiLanguagePtPt, "pt-PT", "pt-pt"},
+      {onion::kUiLanguageZhHans, "zh-Hans", "zh"},
+      {onion::kUiLanguageEn, "en", "english"},
   };
 
   for (const auto &c : cases) {
@@ -745,6 +697,15 @@ static int test_language_new_locales_roundtrip(void) {
     TEST_ASSERT_TRUE(onion::settings_load_file(path.c_str(), &out));
     TEST_ASSERT_EQ_INT(c.value, out.ui_lang);
   }
+
+  /* A locale that is no longer shipped falls back to the default. */
+  FILE *f = fopen(path.c_str(), "w");
+  TEST_ASSERT_TRUE(f != nullptr);
+  fputs("[meta]\nschema_version=1\n\n[toolbox]\nlanguage=ja\n", f);
+  fclose(f);
+  onion::Settings removed{};
+  TEST_ASSERT_TRUE(onion::settings_load_file(path.c_str(), &removed));
+  TEST_ASSERT_EQ_INT(onion::kUiLanguageSystem, removed.ui_lang);
 
   unlink(path.c_str());
   return 0;
@@ -939,9 +900,8 @@ extern "C" int test_settings_suite(void) {
                              test_log_max_bytes_parse_policy);
   failures += onion_test_run("settings_log_max_bytes_absent",
                              test_log_max_bytes_absent_keeps_default);
-  failures += onion_test_run("settings_language_ar", test_language_ar_roundtrip);
-  failures += onion_test_run("settings_language_new_locales",
-                             test_language_new_locales_roundtrip);
+  failures += onion_test_run("settings_language_aliases",
+                             test_language_aliases_and_removed_locales);
   failures += onion_test_run("settings_legacy_kstuff_section_ignored",
                              test_legacy_kstuff_section_is_ignored);
   failures += onion_test_run("settings_clamp_fan_threshold",

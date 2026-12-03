@@ -32,10 +32,8 @@ RouteResult resolve_resource(const RouteInput &in) {
   out.flags.is_plugin_config =
       (onion::plugins::find_by_config_xml_resource(in.resource) != nullptr) ||
       parse_external_plugin_config_resource(in.resource, nullptr);
-  out.flags.is_account = (in.resource == kAccountXml);
   out.flags.is_cheat_progress = (in.resource == kCheatProgressXml);
   out.flags.is_plugin_progress = (in.resource == kPluginProgressXml);
-  out.flags.is_remote_play = (in.resource == kRemotePlayXml);
   out.flags.is_su_menu = (in.resource == kSuperuserXml);
 
   if (in.patches_shortcut_not_open) {
@@ -78,14 +76,10 @@ RouteResult resolve_resource(const RouteInput &in) {
     out.clear_cheat_shortcuts_after = true;
   } else if (out.flags.is_auto_payload) {
     out.page = Page::AutoPayloads;
-  } else if (out.flags.is_account) {
-    out.page = Page::Account;
   } else if (out.flags.is_cheat_progress) {
     out.page = Page::CheatProgress;
   } else if (out.flags.is_plugin_progress) {
     out.page = Page::PluginProgress;
-  } else if (out.flags.is_remote_play) {
-    out.page = Page::RemotePlay;
   } else if (out.flags.is_su_menu) {
     out.page = Page::SuperuserPass;
   } else {

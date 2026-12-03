@@ -5,7 +5,6 @@
  */
 
 #include "hooked_funcs.hpp"
-#include "account_activator.h"
 #include "defs.h"
 #include "external_symbols.hpp"
 #include "ipc.hpp"
@@ -206,49 +205,6 @@ void append_cheat_entries(G& page, cJSON* root,
 
 } // namespace
 
-void generate_account_xml(std::string& xml_buffer) {
-  Activator activator(true);
-  ps5ui::Page page("id_account_activation", toolbox_i18n::tr("account.title"));
-  page.root_style(ps5ui::Style::Center);
-
-  if (!activator.Valid()) {
-    page.label("id_account_error", toolbox_i18n::tr("account.error.read"),
-               ps5ui::Style::Center);
-    xml_buffer = page.build();
-    return;
-  }
-
-  const char* username = activator.currentUser.Username.empty()
-                             ? "-"
-                             : activator.currentUser.Username.c_str();
-  page.label("id_account_user",
-             toolbox_i18n::format("account.user_fmt", username),
-             ps5ui::Style::Center);
-
-  if (!activator.IsNotActivated()) {
-    char id_hex[17] = {};
-    std::snprintf(id_hex, sizeof(id_hex), "%016llX",
-                  static_cast<unsigned long long>(activator.currentUser.accountID));
-    page.label("id_account_status", toolbox_i18n::tr("account.status.activated"),
-               ps5ui::Style::Center)
-        .label("id_account_id", toolbox_i18n::format("account.id_fmt", id_hex),
-               ps5ui::Style::Center);
-  } else {
-    page.label("id_account_status",
-               toolbox_i18n::tr("account.status.not_activated"),
-               ps5ui::Style::Center)
-        .label("id_account_warning", toolbox_i18n::tr("account.warning"),
-               ps5ui::Style::Center)
-        .button("id_activate_account", toolbox_i18n::tr("account.activate"),
-                toolbox_i18n::tr("account.activate.sub"), std::nullopt,
-                std::nullopt, ps5ui::Style::Center,
-                toolbox_i18n::tr("account.activate.confirm"),
-                toolbox_i18n::tr("account.activate.confirm_phrase"));
-  }
-
-  xml_buffer = page.build();
-}
-
 static bool payloads_model(ps5ui::Node& model) {
   static const std::vector<std::string> kPayloadDirs = {
       "/user/data/OnionHEN/payloads",
@@ -344,7 +300,7 @@ void generate_payload_config_xml(std::string& xml_buffer,
                   toolbox_i18n::tr("payload.delete_running"),
                   std::nullopt, std::nullopt, ps5ui::Style::None,
                   toolbox_i18n::tr("payload.delete.confirm"),
-                  toolbox_i18n::tr("account.activate.confirm_phrase"));
+                  toolbox_i18n::tr("confirm.ok_cancel"));
     }
     xml_buffer = page.build();
   }
@@ -753,8 +709,6 @@ constexpr const char* kIconDownload =
     "/user/data/OnionHEN/assets/icon_xml_download.png";
 constexpr const char* kIconMonitor =
     "/user/data/OnionHEN/assets/icon_xml_monitor.png";
-constexpr const char* kIconAccount =
-    "/user/data/OnionHEN/assets/icon_xml_account.png";
 constexpr const char* kIconSettings =
     "/user/data/OnionHEN/assets/icon_xml_settings.png";
 constexpr const char* kIconShortcuts =
@@ -850,32 +804,6 @@ void append_toolbox_game_group(ps5ui::Group& g) {
               kIconGame);
 }
 
-void append_toolbox_network_group(ps5ui::Group& g) {
-  Activator activator(true);
-  std::optional<std::string> remote_play_alert;
-  if (!activator.Valid()) {
-    remote_play_alert = toolbox_i18n::tr("account.error.read");
-  } else if (activator.IsNotActivated()) {
-    remote_play_alert =
-        std::string(toolbox_i18n::tr("account.status.not_activated")) + "\n" +
-        toolbox_i18n::tr("group.network") + " > " +
-        toolbox_i18n::tr("account.link") + "\n" +
-        toolbox_i18n::tr("account.link.sub");
-  }
-
-  if (remote_play_alert) {
-    // Legacy Settings only drives its confirm Alert flow for button elements.
-    // The handler consumes this non-navigating entry after confirmation.
-    g.button("id_remote_play", toolbox_i18n::tr("remote_play.title"),
-             toolbox_i18n::tr("remote_play.sub"), std::nullopt, std::nullopt,
-             ps5ui::Style::None, std::move(remote_play_alert),
-             toolbox_i18n::tr("account.activate.confirm_phrase"));
-  } else {
-    g.link("id_remote_play", toolbox_i18n::tr("remote_play.title"),
-           "remote_play.xml", toolbox_i18n::tr("remote_play.sub"));
-  }
-}
-
 void append_toolbox_display_group(ps5ui::Group& g) {
   g.group(
        "id_overlay_opts", toolbox_i18n::tr("overlay.group"),
@@ -933,11 +861,6 @@ void append_toolbox_display_group(ps5ui::Group& g) {
               kIconMenuOption);
 }
 
-void append_toolbox_account_group(ps5ui::Group& g) {
-  g.link("id_account_activation", toolbox_i18n::tr("account.link"),
-         "account.xml", toolbox_i18n::tr("account.link.sub"));
-}
-
 void append_toolbox_system_group(ps5ui::Group& g) {
   g.group(
        "id_group_fan", toolbox_i18n::tr("fan.group"),
@@ -985,33 +908,7 @@ void append_toolbox_preferences_group(ps5ui::Group& g) {
          [](ps5ui::ListBuilder& L) {
            L.item("id_ui_lang_system", toolbox_i18n::tr("lang.system"), "0")
                .item("id_ui_lang_zh", toolbox_i18n::tr("lang.zh"), "1")
-               .item("id_ui_lang_zh_hant", toolbox_i18n::tr("lang.zh_hant"), "4")
-               .item("id_ui_lang_en", toolbox_i18n::tr("lang.en"), "2")
-               .item("id_ui_lang_ja", toolbox_i18n::tr("lang.ja"), "5")
-               .item("id_ui_lang_ko", toolbox_i18n::tr("lang.ko"), "8")
-               .item("id_ui_lang_fr", toolbox_i18n::tr("lang.fr"), "6")
-               .item("id_ui_lang_de", toolbox_i18n::tr("lang.de"), "7")
-               .item("id_ui_lang_it", toolbox_i18n::tr("lang.it"), "11")
-               .item("id_ui_lang_es", toolbox_i18n::tr("lang.es"), "9")
-               .item("id_ui_lang_pt_br", toolbox_i18n::tr("lang.pt_br"), "10")
-               .item("id_ui_lang_pl", toolbox_i18n::tr("lang.pl"), "13")
-               .item("id_ui_lang_ru", toolbox_i18n::tr("lang.ru"), "12")
-               .item("id_ui_lang_ar", toolbox_i18n::tr("lang.ar"), "3")
-               .item("id_ui_lang_th", toolbox_i18n::tr("lang.th"), "14")
-               .item("id_ui_lang_nl", toolbox_i18n::tr("lang.nl"), "15")
-               .item("id_ui_lang_fi", toolbox_i18n::tr("lang.fi"), "16")
-               .item("id_ui_lang_sv", toolbox_i18n::tr("lang.sv"), "17")
-               .item("id_ui_lang_da", toolbox_i18n::tr("lang.da"), "18")
-               .item("id_ui_lang_no", toolbox_i18n::tr("lang.no"), "19")
-               .item("id_ui_lang_tr", toolbox_i18n::tr("lang.tr"), "20")
-               .item("id_ui_lang_cs", toolbox_i18n::tr("lang.cs"), "21")
-               .item("id_ui_lang_hu", toolbox_i18n::tr("lang.hu"), "22")
-               .item("id_ui_lang_el", toolbox_i18n::tr("lang.el"), "23")
-               .item("id_ui_lang_ro", toolbox_i18n::tr("lang.ro"), "24")
-               .item("id_ui_lang_vi", toolbox_i18n::tr("lang.vi"), "25")
-               .item("id_ui_lang_id", toolbox_i18n::tr("lang.id"), "26")
-               .item("id_ui_lang_uk", toolbox_i18n::tr("lang.uk"), "27")
-               .item("id_ui_lang_pt", toolbox_i18n::tr("lang.pt"), "28");
+               .item("id_ui_lang_en", toolbox_i18n::tr("lang.en"), "2");
          },
          toolbox_i18n::tr("lang.list.sub"), toolbox_val("id_ui_lang", "0"))
       .list("id_toolbox_shortcut", toolbox_i18n::tr("sc.toolbox"),
@@ -1241,14 +1138,6 @@ void generate_toolbox_xml(std::string& new_xml) {
           "id_group_game", toolbox_i18n::tr("group.game"),
           [](ps5ui::Group& g) { append_toolbox_game_group(g); },
           toolbox_i18n::tr("group.game.sub"), kIconGame, "id_cheats")
-        .group(
-          "id_group_network", toolbox_i18n::tr("group.network"),
-          [](ps5ui::Group& g) {
-            append_toolbox_network_group(g);
-            append_toolbox_account_group(g);
-          },
-          toolbox_i18n::tr("group.network.sub"), kIconAccount,
-          "id_remote_play")
       .group(
           "id_group_display", toolbox_i18n::tr("group.display"),
           [](ps5ui::Group& g) { append_toolbox_display_group(g); },

@@ -178,9 +178,7 @@ OnionHEN/
 - Payload 与内核组件（用户 Payload；已安装外部插件。kstuff 由用户自行加载）
 - 游戏辅助（金手指引擎、OnionHEN 游戏选项）
 - 监控与显示（ShellUI 监控条、Title ID）
-- 账号激活
 - 系统与硬件（风扇、外置 HDD、BD 激活）
-- 网络服务（Remote Play 配对）
 - 操作偏好（工具箱语言、手柄快捷键）
 - 高级调试 / 关于
 
@@ -197,11 +195,6 @@ Installed payload details end with a confirmed Remove action, disabled while
 the payload is running or launching. Stopped internal payloads can be deleted
 with their auto-start, schedule and PID files; USB sources are excluded.
 Removing a payload returns to the refreshed payload list.
-
-Remote Play 由 `remote_play.cpp` 负责：通过 `libSceRemoteplay.sprx` 解析
-原生 `sceRemoteplay*` API，启用 Remote Play 注册表设置，生成 PIN，并在后台
-确认客户端注册。视频串流与客户端传输仍由 PS5 原生 Remote Play 服务处理；
-OnionHEN 只负责配对和设备注册。配对信息可从网络页面保存到 USB。
 
 注入路径详见 [shellui-injection.md](shellui-injection.md)。
 
@@ -411,7 +404,6 @@ struct FrameHeader {
 - 内容安装与管理、Payload 与内核组件
 - 插件（FTP 服务器、ShadowMount+；kstuff 不在工具箱里管理）
 - 游戏辅助、监控与显示
-- 账号激活
 - 系统与硬件、操作偏好
 - 高级调试、关于与支持
 - 金手指（flat 文件 + mdbg/kdirect）
@@ -422,7 +414,6 @@ struct FrameHeader {
 - **FTP**：由可选的外部 `onionHEN-ftpsrv-plugin` 提供；daemon 负责进程生命周期，插件通过动态 UI 提供启用、端口与重启控制
 - **ShadowMount+**：由可选的外部 `onionHEN-shadowmountplus-plugin` 提供；daemon 负责进程生命周期，插件通过动态 UI 提供立即扫描操作
 - **DPI v2**：由可选的外部 `onionHEN-dpiv2-plugin` 提供；浏览器负责上传与安装操作，插件动态 UI 提供启停、API/WebUI 端口与重启配置
-- **Remote Play**：ShellUI 调用 PS5 原生 Remote Play API 完成 PIN 生成和客户端注册确认
 
 用户 Payload 的所有 `.elf` 文件名都使用相同的 Payload 页面、自动启动扫描和共享
 加载器。用户 Payload 仅由 Payload 页的明确停止操作终止；已有有效 PID 记录时，

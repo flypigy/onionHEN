@@ -57,33 +57,7 @@ inline constexpr int kSettingsSchemaVersion = 1;
 inline constexpr int kUiLanguageSystem = 0;
 inline constexpr int kUiLanguageZhHans = 1;
 inline constexpr int kUiLanguageEn = 2;
-inline constexpr int kUiLanguageAr = 3;
-inline constexpr int kUiLanguageZhHant = 4;
-inline constexpr int kUiLanguageJa = 5;
-inline constexpr int kUiLanguageFr = 6;
-inline constexpr int kUiLanguageDe = 7;
-inline constexpr int kUiLanguageKo = 8;
-inline constexpr int kUiLanguageEs = 9;
-inline constexpr int kUiLanguagePtBr = 10;
-inline constexpr int kUiLanguageIt = 11;
-inline constexpr int kUiLanguageRu = 12;
-inline constexpr int kUiLanguagePl = 13;
-inline constexpr int kUiLanguageTh = 14;
-inline constexpr int kUiLanguageNl = 15;
-inline constexpr int kUiLanguageFi = 16;
-inline constexpr int kUiLanguageSv = 17;
-inline constexpr int kUiLanguageDa = 18;
-inline constexpr int kUiLanguageNo = 19;
-inline constexpr int kUiLanguageTr = 20;
-inline constexpr int kUiLanguageCs = 21;
-inline constexpr int kUiLanguageHu = 22;
-inline constexpr int kUiLanguageEl = 23;
-inline constexpr int kUiLanguageRo = 24;
-inline constexpr int kUiLanguageVi = 25;
-inline constexpr int kUiLanguageId = 26;
-inline constexpr int kUiLanguageUk = 27;
-inline constexpr int kUiLanguagePtPt = 28;
-inline constexpr int kUiLanguageMax = kUiLanguagePtPt;
+inline constexpr int kUiLanguageMax = kUiLanguageEn;
 
 inline constexpr int kStartupOpenNone = 0;
 inline constexpr int kStartupOpenHomeMenu = 1;
@@ -407,9 +381,7 @@ struct Settings {
   int toolbox_shortcut_opt = 0;
 
   // [toolbox]
-  // 0 = system (default), 1 = zh-Hans, 2 = en, 3 = ar, 4 = zh-Hant,
-  // 5 = ja, 6 = fr, 7 = de, 8 = ko, 9 = es, 10 = pt-BR, 11 = it,
-  // 12 = ru, 13 = pl
+  // 0 = system (default), 1 = zh-Hans, 2 = en
   int ui_lang = kUiLanguageSystem;
 
   // [logging]

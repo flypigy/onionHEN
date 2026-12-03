@@ -1,6 +1,5 @@
-/* Copyright (C) 2025 OnionHEN / LightningMods — OnPress misc (account, credits) */
+/* Copyright (C) 2025 OnionHEN / LightningMods — OnPress misc (cheat download, credits) */
 #include "onpress.hpp"
-#include "account_activator.h"
 #include "progress_dialog.hpp"
 #include "onion_cjson.hpp"
 
@@ -30,25 +29,6 @@ static OnPressResult id_download_cheats(OnPressContext &ctx) {
   if (!cheat_progress_open_page()) {
     notify("notify.cheats.sync.error", "navigation");
   }
-  return OnPressResult::Consumed;
-}
-
-static OnPressResult id_activate_account(OnPressContext &ctx) {
-  ctx.dirty = false;
-  Activator activator(true);
-  if (!activator.Valid()) {
-    notify("notify.account.invalid");
-    return OnPressResult::Consumed;
-  }
-  if (!activator.IsNotActivated()) {
-    notify("notify.account.already");
-    return OnPressResult::Consumed;
-  }
-  if (!activator.Activate()) {
-    notify("notify.account.failed");
-    return OnPressResult::Consumed;
-  }
-  notify("notify.account.activated");
   return OnPressResult::Consumed;
 }
 
@@ -84,13 +64,4 @@ static const OnPressExactEntry kRootExact[] = {
 const OnPressExactEntry *onpress_misc_root_exact(size_t *count) {
   *count = sizeof(kRootExact) / sizeof(kRootExact[0]);
   return kRootExact;
-}
-
-static const OnPressExactEntry kAccountExact[] = {
-    {"id_activate_account", id_activate_account},
-};
-
-const OnPressExactEntry *onpress_account_exact(size_t *count) {
-  *count = sizeof(kAccountExact) / sizeof(kAccountExact[0]);
-  return kAccountExact;
 }

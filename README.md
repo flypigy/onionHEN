@@ -67,7 +67,6 @@ OnionHEN is a practical homebrew stack for jailbroken PS5 consoles.
 - **Plugin runtime** — discovers, validates, starts, stops, and removes descriptor-bearing plugin ELFs
 - **PS5 FTP server** — available as the optional external `onionHEN-ftpsrv-plugin`
 - **ShadowMount+** — available as the optional external `onionHEN-shadowmountplus-plugin`
-- **Remote Play pairing** — enable the native PS5 Remote Play service, generate a pairing PIN, and register a client from the Network section
 - **User payload manager** — start and stop user-provided `.elf` payloads, with optional auto-start
 - **Custom PKG Installer** — scan up to eight configured `/data` or `/mnt` folders for PS4 PKG files and submit them to the system installer
 - **Game overlay** — an in-game bar for FPS, CPU, GPU, RAM, temperatures, and network info
@@ -75,7 +74,7 @@ OnionHEN is a practical homebrew stack for jailbroken PS5 consoles.
 - **Game Patches (XML)** — standalone menu and lifecycle for `PS-Game-Patch` XML files in `/data/OnionHEN/patches/xml/`, with persistent per-game toggle state and automatic application on game launch
 - **Forced 120Hz output** — optional global switch (off by default) that unlocks `kHFR`/`kVRR` app attributes in `SceShellCore` and forces `120Hz` VideoOut on game launch (credit: [illusionyy / ps-patch-system](https://github.com/illusionyy/ps-patch-system))
 - **DPI v2** — available as the optional external `onionHEN-dpiv2-plugin`
-- **Console tools** — account activation, external HDD, Title IDs, fan control, shortcuts, and game options
+- **Console tools** — external HDD, Title IDs, fan control, shortcuts, and game options
 - **App jailbreak** — allowlisted homebrew can ask the daemon for extra privileges through a sandbox FIFO
 - **Resilient runtime** — the critical daemon and utility daemon run apart; the main daemon can restart the utility
 - **Shared configuration** — the Toolbox and daemons use one versioned `config.ini`
@@ -138,19 +137,6 @@ starts it, and its dynamic settings page provides enable, API port, WebUI port,
 and restart controls. The browser remains the installer interface, including
 chunked uploads, queue management, staged-file reuse, and SSE progress. The
 default WebUI URL is `http://<console>:12800`.
-
-### Remote Play
-
-Remote Play pairing is available from **Toolbox → Network → Remote Play**.
-The current account must already be activated. If it is not, OnionHEN blocks
-the Remote Play page and directs you to **Toolbox → Account → Account
-activation**. Once the account is activated, OnionHEN enables the Remote Play
-registry setting and displays the pairing PIN. Enter that PIN in the official
-Remote Play client while the page is open; OnionHEN uses the native PS5 Remote
-Play service to confirm the registered device.
-
-The feature provides pairing and registration only. Video streaming and client
-transport remain handled by Sony's native Remote Play service.
 
 ### Payloads
 
@@ -317,7 +303,7 @@ Firmware-specific package support still needs console validation.
 | Key | Default | Values |
 | --- | --- | --- |
 | `meta.schema_version` | `1` | `1` |
-| `toolbox.language` | `system` | `system`, `zh-Hans`, `zh-Hant`, `en`, `ja`, `ko`, `fr`, `de`, `it`, `es`, `pt-BR`, `pt-PT`, `pl`, `ru`, `ar`, `th`, `nl`, `fi`, `sv`, `da`, `no`, `tr`, `cs`, `hu`, `el`, `ro`, `vi`, `id`, `uk` |
+| `toolbox.language` | `system` | `system`, `zh-Hans`, `en` |
 | `pkg.search_paths` | `/data/OnionHEN/pkgs` | Comma-separated absolute `/data` or `/mnt` paths (up to 8) |
 | `pkg.quick_paths` | `/data/OnionHEN/pkgs,/data/pkg,/data,/data/downloads` | Comma-separated preset shortcut paths (up to 8; empty disables shortcuts) |
 | `startup.open_after_load` | `none` | `none`, `home_menu` |

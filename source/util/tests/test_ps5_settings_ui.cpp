@@ -170,22 +170,20 @@ static int test_attr_escaping_in_titles(void) {
   return 0;
 }
 
-static int test_account_activate_button_confirm(void) {
+static int test_button_confirm(void) {
   const std::string xml =
-      Page("id_account_activation", "账号激活")
+      Page("id_confirm_page", "确认操作")
           .root_style(Style::Center)
-          .label("id_account_warning",
-                 "激活账号后，现有游戏存档可能会失效。", Style::Center)
-          .button("id_activate_account", "激活账号", "写入账号 ID",
+          .label("id_confirm_warning", "此操作不可撤销。", Style::Center)
+          .button("id_confirm_button", "确认", "执行操作",
                   std::nullopt, std::nullopt, Style::Center,
-                  "激活账号后，现有游戏存档可能会失效。", "确定,取消")
+                  "此操作不可撤销。", "确定,取消")
           .build();
 
-  TEST_ASSERT_TRUE(xml.find("id=\"id_account_activation\"") != std::string::npos);
-  TEST_ASSERT_TRUE(xml.find("id=\"id_account_warning\"") != std::string::npos);
-  TEST_ASSERT_TRUE(xml.find("id=\"id_activate_account\"") != std::string::npos);
-  TEST_ASSERT_TRUE(xml.find("confirm=\"激活账号后，现有游戏存档可能会失效。\"") !=
-                   std::string::npos);
+  TEST_ASSERT_TRUE(xml.find("id=\"id_confirm_page\"") != std::string::npos);
+  TEST_ASSERT_TRUE(xml.find("id=\"id_confirm_warning\"") != std::string::npos);
+  TEST_ASSERT_TRUE(xml.find("id=\"id_confirm_button\"") != std::string::npos);
+  TEST_ASSERT_TRUE(xml.find("confirm=\"此操作不可撤销。\"") != std::string::npos);
   TEST_ASSERT_TRUE(xml.find("confirm_phrase=\"确定,取消\"") != std::string::npos);
   return 0;
 }
@@ -332,8 +330,7 @@ extern "C" int test_ps5_settings_ui_suite(void) {
   fails += onion_test_run("ps5ui.link_style", test_link_and_root_style);
   fails += onion_test_run("ps5ui.link_confirm", test_link_confirm);
   fails += onion_test_run("ps5ui.attr_escape", test_attr_escaping_in_titles);
-  fails += onion_test_run("ps5ui.account_activate_confirm",
-                          test_account_activate_button_confirm);
+  fails += onion_test_run("ps5ui.button_confirm", test_button_confirm);
   fails += onion_test_run("ps5ui.fluent_chain", test_fluent_returns_this);
   fails += onion_test_run("ps5ui.text_field_confirm", test_text_field_and_confirm);
   fails += onion_test_run("ps5ui.toolbox_skeleton", test_toolbox_like_skeleton);

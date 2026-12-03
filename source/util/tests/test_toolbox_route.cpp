@@ -3,7 +3,6 @@
 
 #include "onpress_policy.hpp"
 #include "plugins_registry.hpp"
-#include "remote_play.hpp"
 #include "shellui_state.hpp"
 #include "toolbox_route.hpp"
 
@@ -283,13 +282,6 @@ static int test_payload_config_restores_parent(void) {
   return 0;
 }
 
-static int test_account_page(void) {
-  RouteResult r = resolve_resource(make_in(kAccountXml));
-  TEST_ASSERT_TRUE(r.page == Page::Account);
-  TEST_ASSERT_TRUE(r.flags.is_account);
-  return 0;
-}
-
 static int test_cheat_progress_page(void) {
   RouteResult r = resolve_resource(make_in(kCheatProgressXml));
   TEST_ASSERT_TRUE(r.page == Page::CheatProgress);
@@ -302,13 +294,6 @@ static int test_plugin_progress_page(void) {
   TEST_ASSERT_TRUE(r.page == Page::PluginProgress);
   TEST_ASSERT_TRUE(r.flags.is_plugin_progress);
   TEST_ASSERT_TRUE(restores_parent_on_pop(r.page));
-  return 0;
-}
-
-static int test_remote_play_page(void) {
-  RouteResult r = resolve_resource(make_in(kRemotePlayXml));
-  TEST_ASSERT_TRUE(r.page == Page::RemotePlay);
-  TEST_ASSERT_TRUE(r.flags.is_remote_play);
   return 0;
 }
 
@@ -401,57 +386,6 @@ static int test_progress_page_restores_parent(void) {
   return 0;
 }
 
-static int test_remote_play_restores_parent(void) {
-  ToolboxUiState state;
-  state.set_active_page(Page::DebugSettings);
-  state.set_active_page(Page::RemotePlay);
-  TEST_ASSERT_TRUE(state.active_page == Page::RemotePlay);
-  TEST_ASSERT_TRUE(state.parent_page == Page::DebugSettings);
-  TEST_ASSERT_TRUE(state.child_page == Page::RemotePlay);
-
-  /* Repeated resource loads must not replace the saved parent. */
-  state.set_active_page(Page::RemotePlay);
-  TEST_ASSERT_TRUE(state.parent_page == Page::DebugSettings);
-
-  state.leave_page(Page::RemotePlay);
-  TEST_ASSERT_TRUE(state.active_page == Page::DebugSettings);
-  TEST_ASSERT_TRUE(state.parent_page == Page::None);
-  TEST_ASSERT_TRUE(state.child_page == Page::None);
-  TEST_ASSERT_TRUE(onpress_domain_for_page(state.active_page) ==
-                   OnPressDomain::Root);
-
-  state.set_active_page(Page::RemotePlay);
-  state.leave_page(Page::RemotePlay);
-  TEST_ASSERT_TRUE(state.active_page == Page::DebugSettings);
-
-  /* A stale/non-active pop must not alter the restored parent. */
-  state.leave_page(Page::RemotePlay);
-  TEST_ASSERT_TRUE(state.active_page == Page::DebugSettings);
-  return 0;
-}
-
-static int test_remote_play_cancel_wins_terminal_race(void) {
-  std::atomic<remote_play::PairingState> state{
-      remote_play::PairingState::Waiting};
-  TEST_ASSERT_TRUE(remote_play::try_finish_pairing(
-      state, remote_play::PairingState::Cancelled));
-  TEST_ASSERT_TRUE(!remote_play::try_finish_pairing(
-      state, remote_play::PairingState::Paired));
-  TEST_ASSERT_TRUE(state.load() == remote_play::PairingState::Cancelled);
-  return 0;
-}
-
-static int test_remote_play_success_wins_terminal_race(void) {
-  std::atomic<remote_play::PairingState> state{
-      remote_play::PairingState::Waiting};
-  TEST_ASSERT_TRUE(remote_play::try_finish_pairing(
-      state, remote_play::PairingState::Paired));
-  TEST_ASSERT_TRUE(!remote_play::try_finish_pairing(
-      state, remote_play::PairingState::Cancelled));
-  TEST_ASSERT_TRUE(state.load() == remote_play::PairingState::Paired);
-  return 0;
-}
-
 static int test_progress_page_restore_is_reusable(void) {
   ToolboxUiState state;
   state.set_active_page(Page::DebugSettings);
@@ -493,10 +427,8 @@ extern "C" int test_toolbox_route_suite(void) {
                           test_sprx_config_restores_parent);
   fails += onion_test_run("payload.config_restores_parent",
                           test_payload_config_restores_parent);
-  fails += onion_test_run("route.account", test_account_page);
   fails += onion_test_run("route.cheat_progress", test_cheat_progress_page);
   fails += onion_test_run("route.plugin_progress", test_plugin_progress_page);
-  fails += onion_test_run("route.remote_play", test_remote_play_page);
   fails += onion_test_run("route.superuser", test_superuser_pass_through);
   fails += onion_test_run("route.og_debug", test_og_debug_redirect);
   fails += onion_test_run("route.shortcut_force", test_shortcut_force_cheats);
@@ -507,12 +439,6 @@ extern "C" int test_toolbox_route_suite(void) {
                           test_progress_page_restores_parent);
   fails += onion_test_run("session.progress_restore_reusable",
                           test_progress_page_restore_is_reusable);
-  fails += onion_test_run("session.remote_play_restores_parent",
-                          test_remote_play_restores_parent);
-  fails += onion_test_run("remote_play.cancel_wins_terminal_race",
-                          test_remote_play_cancel_wins_terminal_race);
-  fails += onion_test_run("remote_play.success_wins_terminal_race",
-                          test_remote_play_success_wins_terminal_race);
   fails += onion_test_run("cheatmap.dynamic", test_dynamic_cheat_state);
   return fails;
 }

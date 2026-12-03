@@ -11,7 +11,6 @@
 #include "onpress.hpp"
 #include "progress_dialog.hpp"
 #include "plugin_progress.hpp"
-#include "remote_play.hpp"
 #include "toolbox_values.hpp"
 #include "settings_page_refresh.hpp"
 
@@ -96,9 +95,6 @@ int OnPreCreate_Hook(MonoObject *Instance, MonoObject *element) {
     plugin_progress_bind_page(Instance);
     return call_original(Instance, element);
   }
-
-  if (g_ui.active_page == toolbox::Page::RemotePlay)
-    remote_play_bind_page(Instance);
 
   if (!ensure_set_value_method())
     return -1;

@@ -21,9 +21,7 @@ enum class OnPressDomain : unsigned char {
   AutoPayloads,
   Cheats,
   Patches,
-  Account,
   Progress,
-  RemotePlay,
   DynamicPlugin,
   FileBrowser,
 };
@@ -57,13 +55,9 @@ constexpr OnPressDomain onpress_domain_for_page(Page page) {
   case Page::Patches:
   case Page::PatchGame:
     return OnPressDomain::Patches;
-  case Page::Account:
-    return OnPressDomain::Account;
   case Page::CheatProgress:
   case Page::PluginProgress:
     return OnPressDomain::Progress;
-  case Page::RemotePlay:
-    return OnPressDomain::RemotePlay;
   case Page::FileBrowser:
     return OnPressDomain::FileBrowser;
   case Page::DynamicPlugin:

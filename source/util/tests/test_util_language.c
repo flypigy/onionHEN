@@ -29,20 +29,26 @@ static int test_refresh_preserves_last_valid_language(void) {
 
 static int test_store_reapplies_runtime_language(void) {
   /* Mirrors the daemon → util IPC push: a fresh console language with
-   * ui_lang=system must cascade to the notification language. SCE 3 = Spanish. */
-  util_store_system_language(3);
-  TEST_ASSERT_EQ_INT(3, util_cached_system_language());
+   * ui_lang=system must cascade to the notification language.
+   * SCE 11 = Simplified Chinese. */
+  util_store_system_language(11);
+  TEST_ASSERT_EQ_INT(11, util_cached_system_language());
   util_apply_ui_language(0);
-  TEST_ASSERT_EQ_INT(ONION_NOTIFY_LANG_ES, onion_notify_get_language());
+  TEST_ASSERT_EQ_INT(ONION_NOTIFY_LANG_ZH_HANS, onion_notify_get_language());
 
   util_store_system_language(1);
   util_apply_ui_language(0);
   TEST_ASSERT_EQ_INT(ONION_NOTIFY_LANG_EN, onion_notify_get_language());
 
+  /* A console language without a shipped catalog falls back to English. */
+  util_store_system_language(3);
+  util_apply_ui_language(0);
+  TEST_ASSERT_EQ_INT(ONION_NOTIFY_LANG_EN, onion_notify_get_language());
+
   /* An explicit Toolbox language keeps winning over the pushed console lang. */
   util_store_system_language(4);
-  util_apply_ui_language(9);
-  TEST_ASSERT_EQ_INT(ONION_NOTIFY_LANG_ES, onion_notify_get_language());
+  util_apply_ui_language(1);
+  TEST_ASSERT_EQ_INT(ONION_NOTIFY_LANG_ZH_HANS, onion_notify_get_language());
 
   /* Keep later suites independent from this process-global language state. */
   util_store_system_language(1);

@@ -82,13 +82,7 @@ OnPressResult dispatch_toolbox_press(toolbox::OnPressDomain domain,
   case toolbox::OnPressDomain::Patches:
     run_prefix(onpress_patches_prefix);
     break;
-  case toolbox::OnPressDomain::Account:
-    run_exact(onpress_account_exact);
-    break;
   case toolbox::OnPressDomain::Progress:
-    break;
-  case toolbox::OnPressDomain::RemotePlay:
-    run_exact(onpress_network_exact);
     break;
   case toolbox::OnPressDomain::FileBrowser:
     result = onion::shellui::file_browser::onpress(ctx);

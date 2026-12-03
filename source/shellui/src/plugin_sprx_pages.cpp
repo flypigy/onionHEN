@@ -113,7 +113,7 @@ void fill_plugin_config(ps5ui::Page &page, const PluginInventoryItem &plugin,
               toolbox_i18n::tr("plugins.external.delete"), std::nullopt,
               std::nullopt, std::nullopt, ps5ui::Style::None,
               toolbox_i18n::tr("plugins.external.delete.confirm"),
-              toolbox_i18n::tr("account.activate.confirm_phrase"));
+              toolbox_i18n::tr("confirm.ok_cancel"));
 }
 
 void append_sprx_list_links(ps5ui::Page &page,
@@ -214,7 +214,7 @@ void fill_sprx_config(ps5ui::Page &page, const SprxInventoryItem &entry) {
                                      : "sprx.delete.sub"),
                 std::nullopt, ps5ui::Style::None,
                 toolbox_i18n::tr("sprx.delete.confirm"),
-                toolbox_i18n::tr("account.activate.confirm_phrase"));
+                toolbox_i18n::tr("confirm.ok_cancel"));
   }
 }
 

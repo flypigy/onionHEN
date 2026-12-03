@@ -44,9 +44,9 @@ static int test_auto_english_prefers_github(void) {
   return 0;
 }
 
-static int test_auto_zh_hant_uses_github(void) {
+static int test_auto_console_zh_hant_uses_github(void) {
   auto pick = CheatMirrorFactory::create(CheatMirrorPref::Auto,
-                                         onion::kUiLanguageZhHant, 10);
+                                         onion::kUiLanguageSystem, 10);
   TEST_ASSERT_STREQ("github", pick.primary->name());
   TEST_ASSERT_TRUE(pick.fallback != nullptr);
   return 0;
@@ -82,7 +82,8 @@ extern "C" int test_git_mirror_factory_suite(void) {
   int fails = 0;
   fails += onion_test_run("mirror.auto_zh_hans", test_auto_zh_hans_prefers_cnb);
   fails += onion_test_run("mirror.auto_en", test_auto_english_prefers_github);
-  fails += onion_test_run("mirror.auto_zh_hant", test_auto_zh_hant_uses_github);
+  fails += onion_test_run("mirror.auto_console_zh_hant",
+                             test_auto_console_zh_hant_uses_github);
   fails += onion_test_run("mirror.explicit", test_explicit_has_no_fallback);
   fails += onion_test_run("mirror.parse", test_parse_pref_tokens);
   return fails;
