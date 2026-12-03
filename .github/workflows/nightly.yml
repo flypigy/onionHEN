@@ -1,15 +1,13 @@
 name: Nightly build
 
 # Every push to main runs the build and host unit tests as a CI gate without
-# publishing. Once a day at 23:00 Asia/Shanghai (or on manual dispatch), main
-# is built and published as a dated pre-release (`nightly-YYYY-MM-DD`) whenever
-# new commits have landed since the previous dated nightly. Older dated nightly
-# releases beyond KEEP_NIGHTLIES are pruned automatically.
+# publishing. On manual dispatch, main is built and published as a dated
+# pre-release (`nightly-YYYY-MM-DD`) whenever new commits have landed since
+# the previous dated nightly. Older dated nightly releases beyond
+# KEEP_NIGHTLIES are pruned automatically. There is no scheduled run.
 on:
   push:
     branches: [main]
-  schedule:
-    - cron: "0 15 * * *" # 23:00 Asia/Shanghai
   workflow_dispatch:
     inputs:
       force:
@@ -63,7 +61,7 @@ jobs:
               echo "build=true" >> "$GITHUB_OUTPUT"
               echo "publish=false" >> "$GITHUB_OUTPUT"
               ;;
-            schedule|workflow_dispatch)
+            workflow_dispatch)
               if [ "$FORCE" = true ] || [ "$last" != "$GITHUB_SHA" ]; then
                 echo "build=true" >> "$GITHUB_OUTPUT"
                 echo "publish=true" >> "$GITHUB_OUTPUT"
@@ -164,7 +162,7 @@ jobs:
           retention-days: 7
 
   publish:
-    name: Publish daily nightly release
+    name: Publish nightly release
     needs: [check, build]
     if: needs.check.outputs.publish == 'true' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
